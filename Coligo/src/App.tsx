@@ -6,10 +6,12 @@ import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 import SchoolIcon from '@mui/icons-material/School';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
 import CampaignIcon from '@mui/icons-material/Campaign';
-import { useNavigate } from 'react-router-dom';
 import MiniDrawer from './components/sideBar';
 import Box from '@mui/material/Box';
 import './App.css'
+import { useNavigate, Routes, Route } from 'react-router-dom';
+import Cover from './components/cover';
+
 
 
 
@@ -41,7 +43,15 @@ function App() {
           <NavBar />
           <Box sx={{ padding: 2 }}>
             {/* Add content here */}
-            <h2>Welcome to the site</h2>
+            <Routes>
+              <Route path="/dashboard" element={<Cover />} />
+              <Route path="/schedule" element={<Cover />} />
+              <Route path="/courses" element={<Cover />} />
+              <Route path="/gradebook" element={<Cover />} />
+              <Route path="/performance" element={<Cover />} />
+              <Route path="/announcement" element={<Cover />} />
+              <Route path="*" element={<h2>Welcome to the site</h2>} />
+            </Routes>
           </Box>
         </Box>
       </Box>

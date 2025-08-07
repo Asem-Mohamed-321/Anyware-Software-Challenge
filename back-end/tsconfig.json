@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",                          // Modern JS output
+    "module": "commonjs",                        // Required for Node.js
+    "rootDir": "./",                             // Your source files are in the project root (or "src" if structured that way)
+    "outDir": "./dist",                          // Output folder for compiled JS files (if you ever run `tsc`)
+    "strict": true,                              // Enables strict type checking (recommended)
+    "esModuleInterop": true,                     // Allows default import of CommonJS modules
+    "forceConsistentCasingInFileNames": true,    // Prevents filename case mismatches
+    "skipLibCheck": true                         // Faster builds by skipping type checks on node_modules
+  },
+  "include": ["./"],                             // Include all TS files in your project
+  "exclude": ["node_modules", "dist"]            // Exclude compiled output and deps
+}
