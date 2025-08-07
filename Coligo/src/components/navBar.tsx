@@ -103,54 +103,52 @@ export default function NavBar() {
       id={mobileMenuId} keepMounted transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       open={isMobileMenuOpen} onClose={handleMobileMenuClose}
     >
-      {isLoggedIn && (
-        <>
-          <MenuItem>
-            <IconButton size="large" aria-label="show 4 new mails" color="inherit">
-              <Badge badgeContent={4} color="error">
-                <MailIcon />
-              </Badge>
-            </IconButton>
-            <p>Messages</p>
-          </MenuItem>
-          <MenuItem>
-            <IconButton size="large" aria-label="show 17 new notifications" color="inherit">
-              <Badge badgeContent={17} color="error">
-                <NotificationsIcon />
-              </Badge>
-            </IconButton>
-            <p>Notifications</p>
-          </MenuItem>
-          <MenuItem onClick={handleProfileMenuOpen}>
-            <IconButton size="large" color="inherit">
-              <AccountCircle />
-            </IconButton>
-            <p>Profile</p>
-          </MenuItem>
-          <MenuItem onClick={handleLogout}>
-            <IconButton size="large" color="inherit">
-              <LogoutIcon />
-            </IconButton>
-            <p>Logout</p>
-          </MenuItem>
-        </>
-      )}
-      {!isLoggedIn && (
-        <>
-          <MenuItem onClick={() => navigate('/login')}>
-            <IconButton size="large" color="inherit" sx={{ color: '#499997'}}>
-              <LoginIcon />
-            </IconButton>
-            <p>Login</p>
-          </MenuItem>
-          <MenuItem onClick={() => navigate('/register')}>
-            <IconButton size="large" color="inherit" sx={{ color: '#499997'}}>
-              <PersonAddIcon />
-            </IconButton>
-            <p>Register</p>
-          </MenuItem>
-        </>
-      )}
+      {isLoggedIn && [
+  <MenuItem key="messages">
+    <IconButton size="large" aria-label="show 4 new mails" color="inherit">
+      <Badge badgeContent={4} color="error">
+        <MailIcon />
+      </Badge>
+    </IconButton>
+    <p>Messages</p>
+  </MenuItem>,
+  <MenuItem key="notifications">
+    <IconButton size="large" aria-label="show 17 new notifications" color="inherit">
+      <Badge badgeContent={17} color="error">
+        <NotificationsIcon />
+      </Badge>
+    </IconButton>
+    <p>Notifications</p>
+  </MenuItem>,
+  <MenuItem key="profile" onClick={handleProfileMenuOpen}>
+    <IconButton size="large" color="inherit">
+      <AccountCircle />
+    </IconButton>
+    <p>Profile</p>
+  </MenuItem>,
+  <MenuItem key="logout" onClick={handleLogout}>
+    <IconButton size="large" color="inherit">
+      <LogoutIcon />
+    </IconButton>
+    <p>Logout</p>
+  </MenuItem>,
+]}
+
+      {!isLoggedIn && [
+  <MenuItem key="login" onClick={() => navigate('/login')}>
+    <IconButton size="large" color="inherit" sx={{ color: '#499997' }}>
+      <LoginIcon />
+    </IconButton>
+    <p>Login</p>
+  </MenuItem>,
+  <MenuItem key="register" onClick={() => navigate('/register')}>
+    <IconButton size="large" color="inherit" sx={{ color: '#499997' }}>
+      <PersonAddIcon />
+    </IconButton>
+    <p>Register</p>
+  </MenuItem>,
+]}
+
     </Menu>
   );
 

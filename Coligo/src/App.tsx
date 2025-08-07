@@ -19,6 +19,17 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useEffect } from 'react';
 
 import requireAuth from './HOC/requireAuth';
+import Announcements from './components/announcementList';
+import QuizList from './components/quizList';
+import type { Quiz } from './components/quizList';
+import {  useState } from 'react';
+import axios from 'axios';
+import Dashboard from './components/dashboard';
+import ReusableCard from './components/ReusableCard';
+import Home from './components/home';
+import NotFound from './components/NotFound';
+import ProtectedLayout from './components/protectedLayout';
+
 
 
 
@@ -53,12 +64,19 @@ function App() {
     { text: 'Announcement', icon: <CampaignIcon />, onClick: () => navigate('/announcement') },
   ];
 
-  const ProtectedCover = requireAuth(Cover);
+  const ProtectedDashboard = requireAuth(Dashboard);
 
+  const [quizzes, setQuizzes] = useState<Quiz[]>([]);
+
+  useEffect(() => {
+    axios.get<Quiz[]>('http://localhost:3001/api/quizzes').then(res => {
+      setQuizzes(res.data);
+    });
+  }, []);
 
   return (
     <>
-      <CssBaseline />
+      {/* <CssBaseline /> */}
       <Box sx={{ display: 'flex', width: '100%' }}>
         {/* Sidebar */}
         <Box sx={{ width: 'fit-content' }}>
@@ -71,17 +89,34 @@ function App() {
           <Box sx={{ padding: 2 }}>
             {/* Add content here */}
             <Routes>
-              <Route path="/dashboard" element={<ProtectedCover />} />
-              <Route path="/schedule" element={<Cover />} />
-              <Route path="/courses" element={<Cover />} />
-              <Route path="/gradebook" element={<Cover />} />
-              <Route path="/performance" element={<Cover />} />
-              <Route path="/announcement" element={<Cover />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/register" element={<Register />} />
-              <Route path="*" element={<h2>Welcome to <u>HOME PAGE</u></h2>} />
-              <Route path="*" element={<h2>Welcome to the site</h2>} />
-            </Routes>
+  {/* Protected Routes */}
+  <Route element={<ProtectedLayout />}>
+    <Route path="/dashboard" element={<Dashboard />} />
+    <Route path="/schedule" element={<ReusableCard><h2>Schedule page</h2></ReusableCard>} />
+    <Route path="/courses" element={<ReusableCard><h2>Courses page</h2></ReusableCard>} />
+    <Route path="/gradebook" element={<ReusableCard><h2>Gradebook page</h2></ReusableCard>} />
+    <Route path="/performance" element={<ReusableCard><h2>Performance page</h2></ReusableCard>} />
+    <Route path="/announcement" element={
+      <Announcements limit={2} showToggle={true} title="Announcements" />
+    } />
+    <Route path="/quizList" element={
+      <QuizList
+        quizzes={quizzes}
+        limit={2}
+        showToggle
+        title="What's due"
+        onViewQuiz={(quiz) => alert(`Viewing ${quiz.title}`)}
+      />
+    } />
+  </Route>
+
+  {/* Public Routes */}
+  <Route path="/" element={<Home />} />
+  <Route path="/login" element={<Login />} />
+  <Route path="/register" element={<Register />} />
+  <Route path="*" element={<NotFound />} />
+</Routes>
+
             <ToastContainer position="top-right" autoClose={3000} />
 
           </Box>

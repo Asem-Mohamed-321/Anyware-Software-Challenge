@@ -1,18 +1,18 @@
-import React from 'react';
-import { Navigate } from 'react-router-dom';
+import { Navigate, useLocation } from 'react-router-dom';
 
-const requireAuth = (WrappedComponent: React.ComponentType) => {
-  const AuthComponent = () => {
-    const token = localStorage.getItem('token');
+const requireAuth = <P extends object>(Component: React.ComponentType<P>) => {
+  const AuthenticatedComponent = (props: P) => {
+    const location = useLocation();
+    const isAuthenticated = Boolean(localStorage.getItem("token"));
 
-    if (!token) {
-      return <Navigate to="/" replace />;
+    if (!isAuthenticated) {
+      return <Navigate to="/login" state={{ from: location }} replace />;
     }
 
-    return <WrappedComponent />;
+    return <Component {...props} />;
   };
 
-  return AuthComponent;
+  return AuthenticatedComponent;
 };
 
 export default requireAuth;

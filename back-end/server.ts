@@ -2,6 +2,8 @@ import express, { Request, Response } from 'express';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import userRouter from './Routes/user';
+import announcementRoutes from './Routes/announcement';
+import quizRoutes from './Routes/quiz';
 
 const app = express();
 const port = 3001;
@@ -22,6 +24,9 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 app.use('/', userRouter);
+app.use('/api/announcements', announcementRoutes);
+app.use('/api/quizzes', quizRoutes);
+
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
