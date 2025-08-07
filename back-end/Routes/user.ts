@@ -24,7 +24,10 @@ router.post("/register", async (req: Request, res: Response, next: NextFunction)
     await User.create(user);
     res.status(201).send("User created successfully");
 
-  } catch (err) {
+  } catch (err:any) {
+    if (err.code === 11000 && err.keyPattern?.username) {
+      return res.status(409).send("Username already exists");
+    }
     console.error(err);
     res.status(500).send("Error creating user");
   }
