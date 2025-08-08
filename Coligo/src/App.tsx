@@ -1,4 +1,3 @@
-import CssBaseline from '@mui/material/CssBaseline';
 import NavBar from "./components/navBar"
 import HouseIcon from '@mui/icons-material/House';
 import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
