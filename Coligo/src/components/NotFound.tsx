@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import Button from '@mui/material/Button';
+import { t } from 'i18next';
 
 export default function NotFound() {
   const navigate = useNavigate();
@@ -18,16 +19,16 @@ export default function NotFound() {
       }}
     >
       <h1 style={{ fontSize: '6rem', margin: 0, color: '#4ecbc5' }}>404</h1>
-      <h2 style={{ fontSize: '2rem', margin: '10px 0' }}>Page Not Found</h2>
+      <h2 style={{ fontSize: '2rem', margin: '10px 0' }}>{t('pageNotFound')}</h2>
       <p style={{ maxWidth: '400px', color: '#666' }}>
-        Sorry, the page you're looking for doesn't exist or has been moved. Let's get you back on track!
+          {t('pageNotFoundMessage')}
       </p>
       <Button
         variant="contained"
         sx={{ mt: 2, backgroundColor: '#4ecbc5' }}
-        onClick={() => navigate('/')}
+        onClick={() => navigate('/dashboard')}
       >
-        Go Home
+        {t('goHome')}
       </Button>
     </div>
   );

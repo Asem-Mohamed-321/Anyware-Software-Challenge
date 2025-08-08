@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Box, Button, Typography, Stack } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import i18n from '../utils/i18n';
 
 export interface Quiz {
   _id: string;
@@ -25,6 +27,7 @@ const QuizList: React.FC<QuizListProps> = ({
   showToggle = false
 }) => {
   const [showAll, setShowAll] = useState(false);
+  const {t} = useTranslation();
 
   const visibleQuizzes = showToggle && !showAll ? quizzes.slice(0, limit) : quizzes;
 
@@ -50,7 +53,7 @@ const QuizList: React.FC<QuizListProps> = ({
             }}
             onClick={() => setShowAll((prev) => !prev)}
           >
-            {showAll ? 'Show Less' : 'All'}
+            {showAll ? t('showLess') : t('all')}
           </Typography>
         )}
       </Stack>
@@ -61,15 +64,20 @@ const QuizList: React.FC<QuizListProps> = ({
             <Typography variant="h6">
               {quiz.title} 
             </Typography>
-            <Typography>Course: {quiz.course}</Typography>
-            <Typography>Topic: {quiz.topic}</Typography>
-            <Typography>Due: {new Date(quiz.dueDate).toLocaleDateString()}</Typography>
+            <Typography>{t('course')}: {quiz.course}</Typography>
+            <Typography>{t('topic')}: {quiz.topic}</Typography>
+            <Typography>{t('due')}: {new Date(quiz.dueDate).toLocaleDateString(i18n.language, {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  numberingSystem: i18n.language.startsWith('ar') ? 'arab' : 'latn'
+})}</Typography>
             <Button
               variant="contained"
               sx={{ mt: 1 }}
               onClick={() => onViewQuiz?.(quiz)}
             >
-              View Quiz
+              {t('viewQuiz')}
             </Button>
           </Box>
         ))}

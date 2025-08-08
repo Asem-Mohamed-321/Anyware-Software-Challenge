@@ -5,13 +5,17 @@ import axios from 'axios';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import {jwtDecode} from 'jwt-decode';
+import { useTranslation } from 'react-i18next';
+
 
 
 const Login: React.FC = () => {
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [errors, setErrors] = useState({ username: false, password: false });
   const navigate = useNavigate();
+  const{ t } = useTranslation();
 
   const handleSubmit = async () => {
     const newErrors = {
@@ -26,8 +30,6 @@ const Login: React.FC = () => {
         username,
         password
       });
-      console.log(res.data);
-      
         const token = res.data.token;
         const decoded: { exp: number } = jwtDecode(token);
 
@@ -53,9 +55,9 @@ const Login: React.FC = () => {
         textAlign: 'center',
       }}
     >
-      <Typography variant="h5" mb={3}>Login</Typography>
+      <Typography variant="h5" mb={3}>{t('login')}</Typography>
       <TextField
-        label="Username"
+        label={t('username')}
         fullWidth
         margin="normal"
         error={errors.username}
@@ -64,7 +66,7 @@ const Login: React.FC = () => {
         onChange={(e) => setUsername(e.target.value)}
       />
       <TextField
-        label="Password"
+        label={t('password')}
         type="password"
         fullWidth
         margin="normal"
@@ -80,20 +82,21 @@ const Login: React.FC = () => {
         onClick={handleSubmit}
         sx={{ mt: 2 }}
       >
-        Login
+        {t('login')}
       </Button>
       <Typography mt={2}>
-        Don’t have an account?{' '}
+        {/* Don’t have an account?{' '} */}
+        {t('noAccountLogin')} {' '}
         <span
           style={{ color: 'blue', cursor: 'pointer' }}
           onClick={() => navigate('/register')}
         >
-          Sign up
+          {t('register')}
         </span>
       </Typography>
 
       {/* Toast container for notifications */}
-      <ToastContainer position="top-right" autoClose={3000} />
+      <ToastContainer position="top-right" autoClose={5000} />
     </Box>
   );
 };

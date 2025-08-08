@@ -13,6 +13,7 @@ import MoreIcon from '@mui/icons-material/MoreVert';
 import LoginIcon from '@mui/icons-material/Login';
 import PersonAddIcon from '@mui/icons-material/PersonAdd';
 import LogoutIcon from '@mui/icons-material/Logout';
+import { useTranslation } from 'react-i18next';
 
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
@@ -63,6 +64,7 @@ export default function NavBar() {
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const [mobileMoreAnchorEl, setMobileMoreAnchorEl] = React.useState<null | HTMLElement>(null);
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   const isMenuOpen = Boolean(anchorEl);
   const isMobileMenuOpen = Boolean(mobileMoreAnchorEl);
@@ -92,8 +94,8 @@ export default function NavBar() {
       id={menuId} keepMounted transformOrigin={{ vertical: 'top', horizontal: 'right' }}
       open={isMenuOpen} onClose={handleMenuClose}
     >
-      <MenuItem onClick={handleMenuClose}>Profile</MenuItem>
-      <MenuItem onClick={handleMenuClose}>My account</MenuItem>
+      <MenuItem onClick={handleMenuClose}>{t('profile')}</MenuItem>
+      <MenuItem onClick={handleMenuClose}>{t('myAccount')}</MenuItem>
     </Menu>
   );
 
@@ -110,7 +112,7 @@ export default function NavBar() {
         <MailIcon />
       </Badge>
     </IconButton>
-    <p>Messages</p>
+    <p>{t('messages')}</p>
   </MenuItem>,
   <MenuItem key="notifications">
     <IconButton size="large" aria-label="show 17 new notifications" color="inherit">
@@ -118,19 +120,19 @@ export default function NavBar() {
         <NotificationsIcon />
       </Badge>
     </IconButton>
-    <p>Notifications</p>
+    <p>{t('notifications')}</p>
   </MenuItem>,
   <MenuItem key="profile" onClick={handleProfileMenuOpen}>
     <IconButton size="large" color="inherit">
       <AccountCircle />
     </IconButton>
-    <p>Profile</p>
+    <p>{t('profile')}</p>
   </MenuItem>,
   <MenuItem key="logout" onClick={handleLogout}>
     <IconButton size="large" color="inherit">
       <LogoutIcon />
     </IconButton>
-    <p>Logout</p>
+    <p>{t('logout')}</p>
   </MenuItem>,
 ]}
 
@@ -139,13 +141,13 @@ export default function NavBar() {
     <IconButton size="large" color="inherit" sx={{ color: '#499997' }}>
       <LoginIcon />
     </IconButton>
-    <p>Login</p>
+    <p>{t('login')}</p>
   </MenuItem>,
   <MenuItem key="register" onClick={() => navigate('/register')}>
     <IconButton size="large" color="inherit" sx={{ color: '#499997' }}>
       <PersonAddIcon />
     </IconButton>
-    <p>Register</p>
+    <p>{t('register')}</p>
   </MenuItem>,
 ]}
 
@@ -162,7 +164,8 @@ export default function NavBar() {
             component="div"
             sx={{ display: { xs: 'none', sm: 'block' }, color: 'gray' }}
           >
-            Welcome {localStorage.getItem('username')},
+
+            {t('welcome')} {localStorage.getItem('username')},
           </Typography>
           }
 
@@ -173,7 +176,7 @@ export default function NavBar() {
               <SearchIconWrapper>
                 <SearchIcon />
               </SearchIconWrapper>
-              <StyledInputBase placeholder="Search…" inputProps={{ 'aria-label': 'search' }} />
+              <StyledInputBase placeholder={t('search')} inputProps={{ 'aria-label': 'search' }} />
             </Search>
           )}
 
@@ -202,16 +205,16 @@ export default function NavBar() {
                   <AccountCircle />
                 </IconButton>
                 <Button color="inherit" sx={{ color: '#499997', ml: 2 }} onClick={handleLogout}>
-                  Logout
+                  {t('logout')}
                 </Button>
               </>
             ) : (
               <>
                 <Button color="inherit" sx={{ color: '#499997' }} onClick={() => navigate('/login')}>
-                  Login
+                  {t('login')}
                 </Button>
                 <Button color="inherit" sx={{ color: '#499997' }} onClick={() => navigate('/register')}>
-                  Register
+                  {t('register')}
                 </Button>
               </>
             )}

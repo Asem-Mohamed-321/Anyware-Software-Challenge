@@ -4,9 +4,11 @@ import QuizList from "./quizList";
 import { useEffect, useState } from "react";
 import type { Quiz } from "./quizList";
 import axios from "axios";
+import { useTranslation } from "react-i18next";
 
 export default function Dashboard() {
   const [quizzes, setQuizzes] = useState<Quiz[]>([]);
+  const {t} = useTranslation();
 
   useEffect(() => {
     axios.get<Quiz[]>("http://localhost:3001/api/quizzes").then((res) => {
@@ -65,7 +67,7 @@ export default function Dashboard() {
             <Announcements
                 limit={2}
                 showToggle={true}
-                title="Announcements"
+                title={t('announcements')}
                 />
           </div>
 
@@ -74,8 +76,8 @@ export default function Dashboard() {
               quizzes={quizzes}
               limit={2}
               showToggle
-              title="What's Due"
-              onViewQuiz={(quiz) => alert(`Viewing ${quiz.title}`)}
+              title={t('whatsDue')}
+              onViewQuiz={(quiz) => alert(`Viewing ${quiz.title}`)} //add logic when clicked here
             />
           </div>
         </div>

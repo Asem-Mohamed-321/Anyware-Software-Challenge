@@ -10,7 +10,6 @@ import MiniDrawer from './components/sideBar';
 import Box from '@mui/material/Box';
 import './App.css'
 import { useNavigate, Routes, Route } from 'react-router-dom';
-import Cover from './components/cover';
 import Login from './components/login';
 import Register from './components/register';
 
@@ -18,7 +17,6 @@ import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useEffect } from 'react';
 
-import requireAuth from './HOC/requireAuth';
 import Announcements from './components/announcementList';
 import QuizList from './components/quizList';
 import type { Quiz } from './components/quizList';
@@ -29,6 +27,8 @@ import ReusableCard from './components/ReusableCard';
 import Home from './components/home';
 import NotFound from './components/NotFound';
 import ProtectedLayout from './components/protectedLayout';
+
+import { useTranslation } from 'react-i18next';
 
 
 
@@ -54,17 +54,16 @@ function App() {
 
 
   const navigate = useNavigate();
+  const {t} = useTranslation();
 
   const items = [
-    { text: 'Dashboard', icon: <HouseIcon />, onClick: () => navigate('/dashboard') },
-    { text: 'Schedule', icon: <CalendarMonthIcon />, onClick: () => navigate('/schedule') },
-    { text: 'Courses', icon: <AutoStoriesIcon />, onClick: () => navigate('/courses') },
-    { text: 'Gradebook', icon: <SchoolIcon />, onClick: () => navigate('/gradebook') },
-    { text: 'Performance', icon: <TrendingUpIcon />, onClick: () => navigate('/performance') },
-    { text: 'Announcement', icon: <CampaignIcon />, onClick: () => navigate('/announcement') },
+    { text: t('dashboard'), icon: <HouseIcon />, onClick: () => navigate('/dashboard') },
+    { text: t('schedule'), icon: <CalendarMonthIcon />, onClick: () => navigate('/schedule') },
+    { text: t('courses'), icon: <AutoStoriesIcon />, onClick: () => navigate('/courses') },
+    { text: t('gradebook'), icon: <SchoolIcon />, onClick: () => navigate('/gradebook') },
+    { text: t('performance'), icon: <TrendingUpIcon />, onClick: () => navigate('/performance') },
+    { text: t('announcements'), icon: <CampaignIcon />, onClick: () => navigate('/announcement') },
   ];
-
-  const ProtectedDashboard = requireAuth(Dashboard);
 
   const [quizzes, setQuizzes] = useState<Quiz[]>([]);
 
@@ -76,7 +75,7 @@ function App() {
 
   return (
     <>
-      {/* <CssBaseline /> */}
+      
       <Box sx={{ display: 'flex', width: '100%' }}>
         {/* Sidebar */}
         <Box sx={{ width: 'fit-content' }}>
@@ -87,35 +86,34 @@ function App() {
         <Box sx={{ width: 'fit-content', flexGrow: 1 }}>
           <NavBar />
           <Box sx={{ padding: 2 }}>
-            {/* Add content here */}
             <Routes>
-  {/* Protected Routes */}
-  <Route element={<ProtectedLayout />}>
-    <Route path="/dashboard" element={<Dashboard />} />
-    <Route path="/schedule" element={<ReusableCard><h2>Schedule page</h2></ReusableCard>} />
-    <Route path="/courses" element={<ReusableCard><h2>Courses page</h2></ReusableCard>} />
-    <Route path="/gradebook" element={<ReusableCard><h2>Gradebook page</h2></ReusableCard>} />
-    <Route path="/performance" element={<ReusableCard><h2>Performance page</h2></ReusableCard>} />
-    <Route path="/announcement" element={
-      <Announcements limit={2} showToggle={true} title="Announcements" />
-    } />
-    <Route path="/quizList" element={
-      <QuizList
-        quizzes={quizzes}
-        limit={2}
-        showToggle
-        title="What's due"
-        onViewQuiz={(quiz) => alert(`Viewing ${quiz.title}`)}
-      />
-    } />
-  </Route>
+              {/* Protected Routes */}
+              <Route element={<ProtectedLayout />}>
+                <Route path="/dashboard" element={<Dashboard />} />
+                <Route path="/schedule" element={<ReusableCard><h2>Schedule page</h2></ReusableCard>} />
+                <Route path="/courses" element={<ReusableCard><h2>Courses page</h2></ReusableCard>} />
+                <Route path="/gradebook" element={<ReusableCard><h2>Gradebook page</h2></ReusableCard>} />
+                <Route path="/performance" element={<ReusableCard><h2>Performance page</h2></ReusableCard>} />
+                <Route path="/announcement" element={
+                  <Announcements limit={2} showToggle={true} title={t('announcements')} />
+                } />
+                <Route path="/quizList" element={
+                  <QuizList
+                    quizzes={quizzes}
+                    limit={2}
+                    showToggle
+                    title="What's due"
+                    onViewQuiz={(quiz) => alert(`Viewing ${quiz.title}`)}
+                  />
+                } />
+              </Route>
 
-  {/* Public Routes */}
-  <Route path="/" element={<Home />} />
-  <Route path="/login" element={<Login />} />
-  <Route path="/register" element={<Register />} />
-  <Route path="*" element={<NotFound />} />
-</Routes>
+              {/* Public Routes */}
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Register />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
 
             <ToastContainer position="top-right" autoClose={3000} />
 

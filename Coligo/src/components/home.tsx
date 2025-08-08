@@ -3,9 +3,12 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import Container from '@mui/material/Container';
 import { useNavigate } from 'react-router-dom';
+import { Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 
 export default function Home() {
     const navigate = useNavigate();
+    const {t} = useTranslation();
 
   return (
     <Box
@@ -31,10 +34,13 @@ export default function Home() {
         }}
       >
         <Typography variant="h3" style={{ fontWeight: 700, marginBottom: '16px', color: '#333' }}>
-          Welcome to <span style={{ color: '#4ecbc5' }}>Coligo</span>
+          <Trans i18nKey={'welcomeTitle'}>
+            Welcome to <span style={{ color: '#4ecbc5' }}>Coligo</span>
+          </Trans>
+          
         </Typography>
         <Typography variant="h6" style={{ color: '#555', marginBottom: '32px' }}>
-          Your smart companion in student life. Sign up or log in to access helpful tools, tips, and resources to make your academic journey easier.
+          {t('homeSentence')}
         </Typography>
         <div style={{ display: 'flex', justifyContent: 'center', gap: '20px', flexWrap: 'wrap' }}>
           <Button
@@ -42,14 +48,14 @@ export default function Home() {
             style={{ backgroundColor: '#4ecbc5', padding: '10px 24px', fontWeight: 600 }}
             onClick={()=>{navigate('/register')}}
           >
-            Sign Up
+            {t('register')}
           </Button>
           <Button
             variant="outlined"
             style={{ borderColor: '#4ecbc5', color: '#4ecbc5', padding: '10px 24px', fontWeight: 600 }}
             onClick={()=>{navigate('/login')}}
           >
-            Login
+            {t('login')}
           </Button>
         </div>
       </Container>

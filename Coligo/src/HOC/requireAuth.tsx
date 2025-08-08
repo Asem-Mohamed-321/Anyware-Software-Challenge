@@ -6,7 +6,7 @@ const requireAuth = <P extends object>(Component: React.ComponentType<P>) => {
     const isAuthenticated = Boolean(localStorage.getItem("token"));
 
     if (!isAuthenticated) {
-      return <Navigate to="/login" state={{ from: location }} replace />;
+      return <Navigate to="/" state={{ from: location }} replace />;
     }
 
     return <Component {...props} />;

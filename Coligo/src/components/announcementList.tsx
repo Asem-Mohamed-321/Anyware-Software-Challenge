@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Box, Stack, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 
 export interface Announcement {
   _id: string;
@@ -18,7 +19,7 @@ interface AnnouncementsProps {
 }
 
 const Announcements: React.FC<AnnouncementsProps> = ({
-  title = '📢 Announcements',
+  title = 'Announcements',
   limit,
   data,
   showToggle = false,
@@ -27,6 +28,8 @@ const Announcements: React.FC<AnnouncementsProps> = ({
   const [loading, setLoading] = useState(!data);
   const [error, setError] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const {t} = useTranslation();
+  const { i18n } = useTranslation();
 
   useEffect(() => {
     if (data) return;
@@ -72,15 +75,15 @@ const Announcements: React.FC<AnnouncementsProps> = ({
             }}
             onClick={() => setShowAll((prev) => !prev)}
           >
-            {showAll ? 'Show Less' : 'All'}
+            {showAll ? t('showLess') : t('all')}
           </Typography>
         )}
       </Stack>
 
-      {loading && <Typography>Loading...</Typography>}
+      {loading && <Typography>{t('loading')}...</Typography>}
       {error && <Typography color="error">{error}</Typography>}
       {!loading && visibleAnnouncements.length === 0 && (
-        <Typography>No announcements yet.</Typography>
+        <Typography>{t('noAnnouncements')}</Typography>
       )}
 
       <Stack spacing={2}>
@@ -94,7 +97,12 @@ const Announcements: React.FC<AnnouncementsProps> = ({
             </Typography>
             <Typography sx={{ my: 1 }}>{a.content}</Typography>
             <Typography variant="caption" color="text.secondary">
-              {new Date(a.createdAt).toLocaleString()}
+              {new Date(a.createdAt).toLocaleString(i18n.language, {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+              })}
             </Typography>
           </Box>
         ))}

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { useTranslation } from 'react-i18next';
 
 const Register: React.FC = () => {
   const [username, setUsername] = useState('');
@@ -31,9 +32,8 @@ const Register: React.FC = () => {
   }
 };
 
+const { t } = useTranslation();
 
-  console.log(username)
-  console.log(password)
   return (
     <Box 
       sx={{
@@ -45,9 +45,9 @@ const Register: React.FC = () => {
         textAlign: 'center',
       }}
     >
-      <Typography variant="h5" mb={3}>Register</Typography>
+      <Typography variant="h5" mb={3}>{t('register')}</Typography>
       <TextField
-        label="Username"
+        label={t('username')}
         fullWidth
         margin="normal"
         error={errors.username}
@@ -56,7 +56,7 @@ const Register: React.FC = () => {
         onChange={(e) => setUsername(e.target.value)}
       />
       <TextField
-        label="Password"
+        label={t('password')}
         type="password"
         fullWidth
         margin="normal"
@@ -72,15 +72,15 @@ const Register: React.FC = () => {
         onClick={handleSubmit}
         sx={{ mt: 2 }}
       >
-        Register
+        {t('register')}
       </Button>
       <Typography mt={2}>
-        Already have an account?{' '}
+        {t('haveAccountRegister')} {' '}
         <span
           style={{ color: 'blue', cursor: 'pointer' }}
           onClick={() => navigate('/login')}
         >
-          Log in
+          {t('login')}
         </span>
       </Typography>
     </Box>

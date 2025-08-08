@@ -2,15 +2,17 @@ import Button from '@mui/material/Button';
 import coverImg from '../assets/cover.svg';
 import ReusableCard from './ReusableCard';
 import { useState,useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function Cover() {
 
   const [isSmallScreen, setIsSmallScreen] = useState(false);
+  const {t} = useTranslation();
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 600px)');
     const handleResize = () => setIsSmallScreen(mediaQuery.matches);
-    handleResize(); // initialize on load
+    handleResize();
     mediaQuery.addEventListener('change', handleResize);
 
     return () => mediaQuery.removeEventListener('change', handleResize);
@@ -26,15 +28,15 @@ export default function Cover() {
         }}
       >
         <div style={{ flex: '1 1 300px', padding: '10px' }}>
-          <p style={{ fontSize: '1.5rem', fontWeight: 'bold', margin: 0 }}>EXAMS TIME</p>
+          <p style={{ fontSize: '1.5rem', fontWeight: 'bold', margin: 0 }}>{t('examsTime')}</p>
           <p style={{ marginTop: 0 }}>
-            Here we are, Are you ready to fight? Don't worry, we prepared some tips to be ready for your exams.
+            {t('coverSentence')}
           </p>
           <p style={{ margin: '5px 0', color: '#666' }}>
-            <i>"Nothing happens until something moves" — Albert Einstein</i>
+            <i>{t('coverQuote')}</i>
           </p>
           <Button variant="contained" sx={{ backgroundColor: '#4ecbc5' }}>
-            View exams tips
+            {t('coverButton')}
           </Button>
         </div>
 
