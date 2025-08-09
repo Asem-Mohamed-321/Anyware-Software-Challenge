@@ -29,8 +29,18 @@ cd ./Coligo
 npm install
 npm run dev
 ```
+#### 4. Open the app in your browser
+
+Navigate to:
+
+[http://localhost:5173/](http://localhost:5173/)
 
 ## 📸 Screenshots
 #### Screenshots and UI previews are available in the `screenshots/` folder.
+
+## 🎥 Demo
+#### Watch the deom for the challenge :
+https://drive.google.com/file/d/1jVzCGHZYM5-7cQFvb9ZS6JDcSM6qR5T8/view?usp=sharing
+
 
 
